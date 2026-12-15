@@ -11,7 +11,7 @@ import { methodology } from '../server/lib/methodology.ts'
 const ROOT = join(import.meta.dirname, '..', '..', '..')
 const APP = join(import.meta.dirname, '..')
 
-describe('plain voice guard (from euto-protocol natural_voice)', () => {
+describe('plain voice guard', () => {
   it('flags generic machine phrasing and passes plain sentences', () => {
     expect(slopFindings("Let's dive into the future of launches!!")).toEqual(["Let's dive", 'the future of', 'several exclamation marks'])
     expect(slopFindings('This is not just data, it is a story.')).toHaveLength(1)
@@ -87,13 +87,11 @@ describe('every generated sentence reads plainly', () => {
     for (const text of strings) expect(slopFindings(text), text).toEqual([])
   })
 
-  it('UI text, API notes, README and docs', () => {
+  it('UI text, API notes and README', () => {
     const files = [
       ...['app/views', 'app/components'].flatMap((dir) => readdirSync(join(APP, dir)).map((f) => join(APP, dir, f))),
       join(APP, 'server/lib/api/wallets.ts'),
       join(ROOT, 'README.md'),
-      join(ROOT, 'docs/DEPLOY.md'),
-      join(ROOT, 'docs/LORE.md'),
     ]
     for (const file of files) expect(slopFindings(readFileSync(file, 'utf8'), { prose: false }), file).toEqual([])
   })

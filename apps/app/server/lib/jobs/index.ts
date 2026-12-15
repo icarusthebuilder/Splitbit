@@ -6,7 +6,7 @@ import type { Job } from './types.ts'
 import { watcherJob } from './watcher.ts'
 
 /**
- * The daily pipeline (see docs/SPEC.md §9). Each job is idempotent: it
+ * The daily pipeline. Each job is idempotent: it
  * picks up whatever is due from the database, so a missed run is caught up by the next one.
  */
 export const JOBS: Job[] = [

@@ -1,5 +1,5 @@
 /**
- * Plain-voice guard, ported from euto-protocol's natural_voice.py: finds phrasing people rarely
+ * Plain-voice guard: finds phrasing people rarely
  * type but text generators reach for. Splitbit writes its text from templates, so this runs in
  * tests to keep every template (headline, insights, X thread, methodology, UI) free of it.
  */
