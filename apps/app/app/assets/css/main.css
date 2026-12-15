@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+@import './motion.css';
+
+@theme static {
+  --color-paper: #f4f6f8;
+  --color-card: white;
+  --color-ink: #202c39;
+  --color-muted: #53606d;
+  --color-rule: #e1e7eb;
+  --color-role-developer: #f6d55d;
+  --color-role-sniper: #f79090;
+  --color-role-smart: #accdea;
+  --color-role-retail: #9dda8f;
+  --color-bar: var(--color-ink);
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: only light;
+}
+
+body {
+  font-feature-settings: 'tnum';
+}
